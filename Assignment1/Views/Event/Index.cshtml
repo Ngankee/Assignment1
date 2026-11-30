@@ -6,6 +6,10 @@
 
 <h1>Event Manager</h1>
 
+<a asp-action="Create" class="btn btn-primary mb-3">
+    Create New Event
+</a>
+
 <table class="table">
     <thead>
         <tr>
@@ -24,11 +28,14 @@
                 <td>@item.Date.ToString("yyyy-MM-dd")</td>
                 <td>@item.Location</td>
                 <td>
-                    <a class="btn btn-primary"
-                    asp-controller="Event"
-                    asp-action="ManageAttendees"
-                    asp-route-id="@item.Id">
-                    Manage Attendees
+                    <a asp-route="ViewAttendees"
+                       asp-route-id="@item.Id">
+                        Manage Attendees
+                    </a>
+                    <a asp-action="Details"
+                        asp-route-id="@item.Id"
+                        class="btn btn-info">
+                        Details
                     </a>
                 </td>
             </tr>

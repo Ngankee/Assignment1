@@ -1,0 +1,61 @@
+﻿@model Assignment1.Models.Event
+
+@{
+    ViewData["Title"] = "Event Details";
+}
+
+<h2>@Model.Title</h2>
+
+<p><strong>Description:</strong> @Model.Description</p>
+<p><strong>Date:</strong> @Model.Date.ToString("yyyy-MM-dd")</p>
+<p><strong>Location:</strong> @Model.Location</p>
+
+<hr />
+
+<h3>Attendees</h3>
+
+@if (Model.Attendees.Count == 0)
+{
+    <p>No attendees registered.</p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var attendee in Model.Attendees)
+            {
+                <tr>
+                    <td>@attendee.Name</td>
+                    <td>@attendee.Email</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+<a asp-action="Delete"
+   asp-route-id="@Model.Id"
+   class="btn btn-danger">
+    Delete Event
+</a>
+
+<a asp-action="Edit"
+   asp-route-id="@Model.Id"
+   class="btn btn-warning">
+   Edit Event
+</a>
+
+<a asp-route="ViewAttendees"
+   asp-route-id="@Model.Id">
+    Manage Attendees
+</a>
+
+<a asp-action="Index" class="btn btn-secondary">
+   Back to Events
+</a>
