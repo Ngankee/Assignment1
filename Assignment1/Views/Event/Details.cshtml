@@ -6,6 +6,16 @@
 
 <h2>@Model.Title</h2>
 
+@if (!string.IsNullOrEmpty(Model.BannerUrl))
+{
+    <div class="mb-3">
+        <img src="@Model.BannerUrl"
+             alt="Event Banner"
+             class="img-fluid rounded"
+             style="max-height: 300px;" />
+    </div>
+}
+
 <p><strong>Description:</strong> @Model.Description</p>
 <p><strong>Date:</strong> @Model.Date.ToString("yyyy-MM-dd")</p>
 <p><strong>Location:</strong> @Model.Location</p>
